@@ -1,0 +1,11 @@
+# Rust build output
+/target
+
+# Fetched at build time by build.rs (not committed — see README)
+/assets/*.bin
+
+# Assembled release bundle (binary is a build artifact)
+/dist/vtt-stdout-rust/
+
+# macOS
+.DS_Store

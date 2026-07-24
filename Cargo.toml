@@ -1,0 +1,25 @@
+[package]
+name = "vtt-stdout"
+version = "0.1.0"
+edition = "2021"
+description = "Live on-device Whisper transcription streamed to stdout. Single self-contained binary."
+license = "MIT"
+repository = "https://github.com/dylwar27/vtt-stdout"
+readme = "README.md"
+keywords = ["whisper", "speech-to-text", "transcription", "stdout", "macos"]
+categories = ["command-line-utilities", "multimedia::audio"]
+
+[[bin]]
+name = "vtt-stdout"
+path = "src/main.rs"
+
+[dependencies]
+cpal = "0.18.1"
+earshot = "1.2.1"
+whisper-rs = { version = "0.16.0", features = ["metal"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

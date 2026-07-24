@@ -1,0 +1,47 @@
+vtt-stdout — live speech-to-text, single binary (Apple Silicon)
+===============================================================
+
+This is a single self-contained executable. No Python, no installs, no
+downloads — the speech model is baked into the binary. Everything runs
+on-device; your audio never leaves the machine.
+
+Requirements
+------------
+- Apple Silicon Mac (M1/M2/M3/M4). It will not run on Intel Macs.
+
+Install (one time)
+------------------
+1. Right-click (or Control-click)  "Install vtt-stdout.command"  ->  Open  ->  Open.
+
+   (Right-click → Open is needed the first time because the file arrived by
+   AirDrop. A normal double-click will be blocked by macOS.)
+
+2. A Terminal window runs a short installer, then tells you it's done.
+
+3. Open a NEW Terminal window.
+
+Use it
+------
+Watch live text in the terminal:
+        vtt-stdout
+
+Capture a session to a file:
+        vtt-stdout >> ~/Desktop/session.txt
+
+Feed another program:
+        vtt-stdout | your-program
+
+Transcribe an existing 16-bit WAV file:
+        vtt-stdout --file recording.wav
+
+Notes
+-----
+- The live revising text appears in the terminal (stderr). The clean, finalized
+  lines are what get written to your file or piped onward (stdout).
+- The first time you run it, macOS asks for Microphone permission — click Allow.
+- Stop it with Control-C.
+- More options:  vtt-stdout --help
+
+Prefer not to use the installer? You can also just run the binary directly:
+        xattr -dr com.apple.quarantine ./vtt-stdout
+        ./vtt-stdout
